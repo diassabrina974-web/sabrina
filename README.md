@@ -11,3 +11,5 @@ cara update versi php (kalau versi php nya bukan diatas 8.3.x)
 10. ctrl + s buat save
 11. tutup terminal terus buka lagi
 12. ketik php -v pastiin versi nya 8.5.x
+    yang di  hapus ; nya
+    curl, intl, mbstring, mysqli, fileinfo, openssl, zip, pdo_mysql
