@@ -1,0 +1,45 @@
+UKK NASIONAL
+1. Hidupin XAMPP (MySQL, dan Apache)
+2. Bikin folder ukk di data D terus search cmd di search barnya
+3. Ketik di prompt cmd "composer create-project itsazni/ukk" terus enter
+4. Masuk ke folder ukk "cd ukk" enter
+5. Ketik "code ." enter nanti bakal diarahin ke VS Code
+6. Bikin database di phpMyAdmin terus balik lagi ke VS Code
+7. Buka folder .env terus ganti nama databasenya sesuai sama nama database yang barusan dibuat di phpMyAdmin
+8. Balik ke CMD terus ketik "php artisan migrate:fresh --seed" enter
+9. Ketik lagi "npm install" enter
+10. Masuk ke folder ukk di folder ukk trs ketik cmd di search barnya
+11. Ketik "php artisan serve" enter
+12. Buka CMD baru di folder ukk/ukk juga terus ketik "npm run dev" enter
+13. Balik ke CMD yang ada no IP nya trs search di browser atau chrome
+14. Nanti bakal tampil login page terus pilih yang portal admin
+15. Masukin email = admin@sekola.edu
+            password = password
+16. Setelah itu bakal tampil halaman dashboard admin
+17. Balik ke VS Code buka folder routes/web.php scroll ke bawah sampe nemu admin aspiration terus double enter ketik code berikut
+
+    Route::resource('admin/categories', AdminCategoryController::class)->only(['index', 'store', 'update', 'destroy'])->names([
+        'index' => 'admin.categories.index',
+        'store' => 'admin.categories.store',
+        'update' => 'admin.categories.update',
+        'destroy' => 'admin.categories.destroy',
+    ]);
+});
+
+18. Buka folder app/Http/Controllers/Admin/StudentController.php terus scroll ke bawah dibagian public function store ketik code berikut
+   
+public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'nis' => ['required', 'string','unique:students,nis'],
+            'name' => ['required', 'string', 'max:255'],
+            'class' => ['required', 'string', 'max:255'],
+        ]);
+
+        Student::create($validated);
+
+        return redirect()->route('admin.students.index')->with('message', 'Siswa berhasil ditambahkan');
+    }
+19. Terus search "tweakcn" di Chrome pilih template yang mau dipilih klik code terus copy dari root
+20. Balik ke VS Code terus buka folder resources/css/app.css trs paste code dari root tadi
+21. Terus refresh di chrome buat liat hasil pake css barunya
